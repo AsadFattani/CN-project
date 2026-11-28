@@ -1,0 +1,59 @@
+# =====================================================================
+#  Sample organisation #2 (MEDIUM) - 6 sites, 30 subnets
+# =====================================================================
+organization: Sample University (medium)
+ipv4_block: 10.20.0.0/16
+ipv6_prefix: 2001:db8:bead::/48
+ipv6_site_prefix: 56
+wan_prefix: 30
+default_growth: 20
+
+sites:
+  - name: Main Campus
+    subnets:
+      - { name: Student-WiFi, hosts: 900 }
+      - { name: CS-Labs,      hosts: 300, growth: 30 }
+      - { name: Faculty,      hosts: 150 }
+      - { name: Library,      hosts: 80 }
+      - { name: Servers,      hosts: 25, growth: 50 }
+      - { name: Admin,        hosts: 60 }
+
+  - name: Engineering Block
+    subnets:
+      - { name: EE-Labs,      hosts: 200 }
+      - { name: ME-Workshop,  hosts: 40 }
+      - { name: Faculty,      hosts: 70 }
+      - { name: Student-WiFi, hosts: 400 }
+      - { name: CCTV,         hosts: 30 }
+
+  - name: Business School
+    subnets:
+      - { name: Classrooms,   hosts: 120 }
+      - { name: Faculty,      hosts: 50 }
+      - { name: Admin,        hosts: 35 }
+      - { name: Student-WiFi, hosts: 250 }
+      - { name: Seminar-Hall, hosts: 20 }
+
+  - name: Hostels
+    growth: 10
+    subnets:
+      - { name: Boys-Hostel-A, hosts: 350 }
+      - { name: Boys-Hostel-B, hosts: 300 }
+      - { name: Girls-Hostel,  hosts: 280 }
+      - { name: Wardens,       hosts: 12 }
+      - { name: Mess,          hosts: 15 }
+
+  - name: Medical College
+    subnets:
+      - { name: Clinics,      hosts: 100 }
+      - { name: Labs,         hosts: 60 }
+      - { name: Faculty,      hosts: 45 }
+      - { name: Student-WiFi, hosts: 220 }
+
+  - name: City Campus
+    subnets:
+      - { name: Classrooms,   hosts: 90 }
+      - { name: Faculty,      hosts: 30 }
+      - { name: Admin,        hosts: 18 }
+      - { name: Student-WiFi, hosts: 160 }
+      - { name: Printers,     hosts: 8 }

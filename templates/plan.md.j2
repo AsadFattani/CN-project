@@ -1,0 +1,80 @@
+# Addressing plan — {{ org.name }}
+
+| Item | Value |
+|---|---|
+| IPv4 block | {{ org.ipv4_block }} |
+| IPv6 prefix | {{ org.ipv6_prefix }} (site blocks /{{ org.ipv6_site_prefix }}, LANs /64) |
+| Allocation strategy | {{ strategy }} |
+| Routing | {{ routing | upper }}{% if routing == "ospf" %} — site LANs in area = site number, WAN links in area 0{% endif %} |
+| Summarisation | {{ "on" if summarize else "off" }} |
+| Sites / subnets / WAN links | {{ org.sites | length }} / {{ util.subnets }} / {{ util.wan_links }} |
+| Reserved (not touched) | {{ org.reserved | join(", ") if org.reserved else "none" }} |
+| Validation | {{ "PASSED — no overlaps, every subnet big enough" if not errors else "FAILED" }} |
+| Allocation time | {{ "%.2f" | format(allocation_ms) }} ms |
+
+{% if errors %}
+## Validation errors
+{% for e in errors %}
+- {{ e }}
+{% endfor %}
+{% endif %}
+
+## Site blocks
+
+| Site | Router | IPv4 site block | IPv6 site block | Advertised IPv4 summary | Advertised IPv6 summary |
+|---|---|---|---|---|---|
+{% for s in sites %}
+| {{ s.site.name }} | {{ s.router }} | {{ s.site.block or "—" }} | {{ s.site.block6 }} | {{ s.summaries4 | join(", ") or "—" }} | {{ s.summaries6 | join(", ") or "—" }} |
+{% endfor %}
+| WAN / infrastructure | — | {{ org.infra_block or "—" }} | {{ org.infra_block6 }} | not summarised (area 0) | |
+
+## Subnets
+
+| Site | Subnet | VLAN | Hosts (today → with growth) | Network | Mask | Gateway | Usable range | Broadcast | IPv6 /64 | IPv6 gateway |
+|---|---|---|---|---|---|---|---|---|---|---|
+{% for s in sites %}
+{% for sub in s.site.subnets %}
+| {{ s.site.name }} | {{ sub.name }} | {{ sub.vlan }} | {{ sub.hosts }} → {{ sub.hosts_with_growth }} | {{ sub.network }} | {{ sub.network.netmask }} | {{ sub.gateway }} | {{ sub.usable_range }} | {{ sub.broadcast }} | {{ sub.network6 }} | {{ sub.gateway6 }} |
+{% endfor %}
+{% endfor %}
+
+## WAN links
+
+| Link | IPv4 | {{ "A side" }} | B side | IPv6 | Packet Tracer ports | FRR ports |
+|---|---|---|---|---|---|---|
+{% for l in links %}
+| {{ l.label }} | {{ l.network }} | {{ l.a.router }} {{ l.a_ip }} | {{ l.b.router }} {{ l.b_ip }} | {{ l.network6 }} (::1 / ::2) | {{ l.a.router }} {{ l.a_ios_if | replace("GigabitEthernet","Gi") }} ↔ {{ l.b.router }} {{ l.b_ios_if | replace("GigabitEthernet","Gi") }} | {{ l.a.router|lower }}:{{ l.a_linux_if }} ↔ {{ l.b.router|lower }}:{{ l.b_linux_if }} |
+{% endfor %}
+
+## Address utilisation (IPv4)
+
+| Metric | Value |
+|---|---|
+| Usable addresses needed (hosts + growth + gateway) | {{ util.usable_needed }} |
+| Usable addresses allocated | {{ util.usable_allocated }} |
+| Wasted usable addresses | {{ util.wasted }} |
+| **Utilisation (with growth)** | **{{ util.utilization_pct }} %** |
+| Utilisation (today's hosts only) | {{ util.utilization_today_pct }} % |
+| Share of the /{{ org.ipv4_block.prefixlen }} block handed out | {{ util.block_used_pct }} % |
+{% if util.site_block_slack %}
+| Spare space kept inside site blocks (for future subnets) | {{ util.site_block_slack }} |
+{% endif %}
+
+## Route summarisation
+
+| | IPv4 | IPv6 |
+|---|---|---|
+| Inter-site LAN routes, all routers, **without** summarisation | {{ routes_v4.total_before }} | {{ routes_v6.total_before }} |
+| Inter-site LAN routes, all routers, **with** summarisation | {{ routes_v4.total_after }} | {{ routes_v6.total_after }} |
+| Reduction | {{ routes_v4.reduction_pct }} % | {{ routes_v6.reduction_pct }} % |
+
+Per router (IPv4): {% for r in routes_v4.per_router %}{{ r.router }} {{ r.before }}→{{ r.after }}{{ "; " if not loop.last }}{% endfor %}.
+
+{% for x in summaries if not x.supernet_safe %}
+{% if loop.first %}
+**Summarisation warnings** — these sites cannot be advertised as one prefix because the
+smallest covering supernet also contains other sites' networks:
+
+{% endif %}
+- {{ x.family }} {{ x.site }}: supernet {{ x.supernet }} clashes with {{ x.clashes_with | join(", ") }} → advertise {{ x.exact_summaries | length }} prefixes instead.
+{% endfor %}

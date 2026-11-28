@@ -1,0 +1,50 @@
+! =====================================================================
+! S4 - Hostels access switch
+! Device in Packet Tracer: Cisco 2960 switch
+!   Gi0/1 = trunk to R4 Gi0/0
+!   Fa0/1 = VLAN 10 (Boys-Hostel) -> PC-4-Boys-Hostel
+!   Fa0/2 = VLAN 20 (Girls-Hostel) -> PC-4-Girls-Hostel
+!   Fa0/3 = VLAN 30 (Wardens) -> PC-4-Wardens
+! HOW TO USE: click the switch > CLI tab > press Enter > paste everything below.
+! =====================================================================
+enable
+configure terminal
+hostname S4
+no ip domain-lookup
+!
+vlan 10
+ name Boys-Hostel
+ exit
+vlan 20
+ name Girls-Hostel
+ exit
+vlan 30
+ name Wardens
+ exit
+!
+interface GigabitEthernet0/1
+ description Trunk to R4
+ switchport mode trunk
+ exit
+!
+interface FastEthernet0/1
+ description PC-4-Boys-Hostel
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ exit
+interface FastEthernet0/2
+ description PC-4-Girls-Hostel
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ exit
+interface FastEthernet0/3
+ description PC-4-Wardens
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ exit
+!
+end
+write memory

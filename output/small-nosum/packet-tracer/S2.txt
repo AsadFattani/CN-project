@@ -1,0 +1,60 @@
+! =====================================================================
+! S2 - Engineering Block access switch
+! Device in Packet Tracer: Cisco 2960 switch
+!   Gi0/1 = trunk to R2 Gi0/0
+!   Fa0/1 = VLAN 10 (EE-Labs) -> PC-2-EE-Labs
+!   Fa0/2 = VLAN 20 (Workshop) -> PC-2-Workshop
+!   Fa0/3 = VLAN 30 (Faculty) -> PC-2-Faculty
+!   Fa0/4 = VLAN 40 (Student-WiFi) -> PC-2-Student-WiFi
+! HOW TO USE: click the switch > CLI tab > press Enter > paste everything below.
+! =====================================================================
+enable
+configure terminal
+hostname S2
+no ip domain-lookup
+!
+vlan 10
+ name EE-Labs
+ exit
+vlan 20
+ name Workshop
+ exit
+vlan 30
+ name Faculty
+ exit
+vlan 40
+ name Student-WiFi
+ exit
+!
+interface GigabitEthernet0/1
+ description Trunk to R2
+ switchport mode trunk
+ exit
+!
+interface FastEthernet0/1
+ description PC-2-EE-Labs
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ exit
+interface FastEthernet0/2
+ description PC-2-Workshop
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ exit
+interface FastEthernet0/3
+ description PC-2-Faculty
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ exit
+interface FastEthernet0/4
+ description PC-2-Student-WiFi
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+ exit
+!
+end
+write memory

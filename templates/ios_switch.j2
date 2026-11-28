@@ -1,0 +1,36 @@
+! =====================================================================
+! {{ s.switch }} - {{ s.site.name }} access switch
+! Device in Packet Tracer: Cisco 2960 switch
+!   Gi0/1 = trunk to {{ s.router }} Gi0/0
+{% for l in s.lans %}
+!   {{ l.switch_port | replace("FastEthernet", "Fa") }} = VLAN {{ l.vlan }} ({{ l.name }}) -> {{ l.pc }}
+{% endfor %}
+! HOW TO USE: click the switch > CLI tab > press Enter > paste everything below.
+! =====================================================================
+enable
+configure terminal
+hostname {{ s.switch }}
+no ip domain-lookup
+!
+{% for l in s.lans %}
+vlan {{ l.vlan }}
+ name {{ l.name }}
+ exit
+{% endfor %}
+!
+interface GigabitEthernet0/1
+ description Trunk to {{ s.router }}
+ switchport mode trunk
+ exit
+!
+{% for l in s.lans %}
+interface {{ l.switch_port }}
+ description {{ l.pc }}
+ switchport mode access
+ switchport access vlan {{ l.vlan }}
+ spanning-tree portfast
+ exit
+{% endfor %}
+!
+end
+write memory

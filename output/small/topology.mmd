@@ -1,0 +1,56 @@
+%% Sample University (small) - generated topology (paste into https://mermaid.live or open in VS Code)
+flowchart LR
+  subgraph SITE1["Main Campus | 10.10.0.0/22 | 2001:db8:acad:100::/56 | area 1"]
+    R1(("R1<br/>RID 1.1.1.1"))
+    S1["S1 2960"]
+    R1 ---|"Gi0/0 trunk"| S1
+    N1_10["VLAN 10 Student-WiFi<br/>10.10.0.0/23 gw 10.10.0.1<br/>2001:db8:acad:110::/64"]
+    S1 --- N1_10
+    N1_20["VLAN 20 CS-Labs<br/>10.10.2.0/24 gw 10.10.2.1<br/>2001:db8:acad:120::/64"]
+    S1 --- N1_20
+    N1_30["VLAN 30 Faculty<br/>10.10.3.0/26 gw 10.10.3.1<br/>2001:db8:acad:130::/64"]
+    S1 --- N1_30
+    N1_40["VLAN 40 Servers<br/>10.10.3.64/27 gw 10.10.3.65<br/>2001:db8:acad:140::/64"]
+    S1 --- N1_40
+  end
+  subgraph SITE2["Engineering Block | 10.10.8.0/23 | 2001:db8:acad:200::/56 | area 2"]
+    R2(("R2<br/>RID 2.2.2.2"))
+    S2["S2 2960"]
+    R2 ---|"Gi0/0 trunk"| S2
+    N2_10["VLAN 10 EE-Labs<br/>10.10.8.0/25 gw 10.10.8.1<br/>2001:db8:acad:210::/64"]
+    S2 --- N2_10
+    N2_20["VLAN 20 Workshop<br/>10.10.9.0/26 gw 10.10.9.1<br/>2001:db8:acad:220::/64"]
+    S2 --- N2_20
+    N2_30["VLAN 30 Faculty<br/>10.10.9.64/26 gw 10.10.9.65<br/>2001:db8:acad:230::/64"]
+    S2 --- N2_30
+    N2_40["VLAN 40 Student-WiFi<br/>10.10.8.128/25 gw 10.10.8.129<br/>2001:db8:acad:240::/64"]
+    S2 --- N2_40
+  end
+  subgraph SITE3["Business School | 10.10.10.0/23 | 2001:db8:acad:300::/56 | area 3"]
+    R3(("R3<br/>RID 3.3.3.3"))
+    S3["S3 2960"]
+    R3 ---|"Gi0/0 trunk"| S3
+    N3_10["VLAN 10 Classrooms<br/>10.10.10.0/25 gw 10.10.10.1<br/>2001:db8:acad:310::/64"]
+    S3 --- N3_10
+    N3_20["VLAN 20 Faculty<br/>10.10.11.0/26 gw 10.10.11.1<br/>2001:db8:acad:320::/64"]
+    S3 --- N3_20
+    N3_30["VLAN 30 Admin<br/>10.10.11.64/27 gw 10.10.11.65<br/>2001:db8:acad:330::/64"]
+    S3 --- N3_30
+    N3_40["VLAN 40 Student-WiFi<br/>10.10.10.128/25 gw 10.10.10.129<br/>2001:db8:acad:340::/64"]
+    S3 --- N3_40
+  end
+  subgraph SITE4["Hostels | 10.10.4.0/22 | 2001:db8:acad:400::/56 | area 4"]
+    R4(("R4<br/>RID 4.4.4.4"))
+    S4["S4 2960"]
+    R4 ---|"Gi0/0 trunk"| S4
+    N4_10["VLAN 10 Boys-Hostel<br/>10.10.4.0/24 gw 10.10.4.1<br/>2001:db8:acad:410::/64"]
+    S4 --- N4_10
+    N4_20["VLAN 20 Girls-Hostel<br/>10.10.5.0/24 gw 10.10.5.1<br/>2001:db8:acad:420::/64"]
+    S4 --- N4_20
+    N4_30["VLAN 30 Wardens<br/>10.10.6.0/28 gw 10.10.6.1<br/>2001:db8:acad:430::/64"]
+    S4 --- N4_30
+  end
+  R1 ===|"10.10.12.0/30 area 0<br/>Gi0/1 10.10.12.1 - Gi0/2 10.10.12.2"| R2
+  R2 ===|"10.10.12.4/30 area 0<br/>Gi0/1 10.10.12.5 - Gi0/2 10.10.12.6"| R3
+  R3 ===|"10.10.12.8/30 area 0<br/>Gi0/1 10.10.12.9 - Gi0/2 10.10.12.10"| R4
+  R4 ===|"10.10.12.12/30 area 0<br/>Gi0/1 10.10.12.13 - Gi0/2 10.10.12.14"| R1

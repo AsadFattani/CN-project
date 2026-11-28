@@ -1,0 +1,60 @@
+! =====================================================================
+! S1 - Main Campus access switch
+! Device in Packet Tracer: Cisco 2960 switch
+!   Gi0/1 = trunk to R1 Gi0/0
+!   Fa0/1 = VLAN 10 (Student-WiFi) -> PC-1-Student-WiFi
+!   Fa0/2 = VLAN 20 (CS-Labs) -> PC-1-CS-Labs
+!   Fa0/3 = VLAN 30 (Faculty) -> PC-1-Faculty
+!   Fa0/4 = VLAN 40 (Servers) -> PC-1-Servers
+! HOW TO USE: click the switch > CLI tab > press Enter > paste everything below.
+! =====================================================================
+enable
+configure terminal
+hostname S1
+no ip domain-lookup
+!
+vlan 10
+ name Student-WiFi
+ exit
+vlan 20
+ name CS-Labs
+ exit
+vlan 30
+ name Faculty
+ exit
+vlan 40
+ name Servers
+ exit
+!
+interface GigabitEthernet0/1
+ description Trunk to R1
+ switchport mode trunk
+ exit
+!
+interface FastEthernet0/1
+ description PC-1-Student-WiFi
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ exit
+interface FastEthernet0/2
+ description PC-1-CS-Labs
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ exit
+interface FastEthernet0/3
+ description PC-1-Faculty
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ exit
+interface FastEthernet0/4
+ description PC-1-Servers
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+ exit
+!
+end
+write memory

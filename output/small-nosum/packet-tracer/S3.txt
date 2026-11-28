@@ -1,0 +1,60 @@
+! =====================================================================
+! S3 - Business School access switch
+! Device in Packet Tracer: Cisco 2960 switch
+!   Gi0/1 = trunk to R3 Gi0/0
+!   Fa0/1 = VLAN 10 (Classrooms) -> PC-3-Classrooms
+!   Fa0/2 = VLAN 20 (Faculty) -> PC-3-Faculty
+!   Fa0/3 = VLAN 30 (Admin) -> PC-3-Admin
+!   Fa0/4 = VLAN 40 (Student-WiFi) -> PC-3-Student-WiFi
+! HOW TO USE: click the switch > CLI tab > press Enter > paste everything below.
+! =====================================================================
+enable
+configure terminal
+hostname S3
+no ip domain-lookup
+!
+vlan 10
+ name Classrooms
+ exit
+vlan 20
+ name Faculty
+ exit
+vlan 30
+ name Admin
+ exit
+vlan 40
+ name Student-WiFi
+ exit
+!
+interface GigabitEthernet0/1
+ description Trunk to R3
+ switchport mode trunk
+ exit
+!
+interface FastEthernet0/1
+ description PC-3-Classrooms
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ exit
+interface FastEthernet0/2
+ description PC-3-Faculty
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ exit
+interface FastEthernet0/3
+ description PC-3-Admin
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ exit
+interface FastEthernet0/4
+ description PC-3-Student-WiFi
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+ exit
+!
+end
+write memory

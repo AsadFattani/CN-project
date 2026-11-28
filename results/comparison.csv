@@ -1,0 +1,10 @@
+organization,sites,subnets,strategy,given_block,fits_in_given_block,usable_needed,usable_allocated,wasted,utilization_pct,routes_v4_before,routes_v4_after,routes_v6_after,route_reduction_pct,alloc_ms_mean,alloc_ms_stdev,alloc_ms_min,alloc_ms_max,runs,validation
+Sample University (small),4,15,VLSM (hierarchical),10.10.0.0/16,yes,1432,2106,674,68.0,45,12,12,73.3,1.213,0.254,1.011,1.992,30,OK
+Sample University (small),4,15,VLSM (flat),10.10.0.0/16,yes,1432,2106,674,68.0,45,39,12,13.3,1.251,0.326,0.799,1.946,30,OK
+Sample University (small),4,15,Fixed-length,10.10.0.0/16,yes,1432,9690,8258,14.78,45,15,12,66.7,4.374,7.467,1.017,37.061,30,OK
+Sample University (medium),6,30,VLSM (hierarchical),10.20.0.0/16,yes,5288,7968,2680,66.37,150,30,30,80.0,3.87,1.778,1.631,8.904,30,OK
+Sample University (medium),6,30,VLSM (flat),10.20.0.0/16,yes,5288,7968,2680,66.37,150,140,30,6.7,2.415,1.075,1.091,5.82,30,OK
+Sample University (medium),6,30,Fixed-length,10.20.0.0/16,NO (needs 10.20.0.0/15),5288,73656,68368,7.18,150,75,30,50.0,2.442,0.845,0.999,4.66,30,OK
+University System (large),12,65,VLSM (hierarchical),10.32.0.0/16,yes,14944,20502,5558,72.89,715,132,132,81.5,8.148,2.282,3.211,13.087,30,OK
+University System (large),12,65,VLSM (flat),10.32.0.0/16,yes,14944,20502,5558,72.89,715,583,132,18.5,5.154,1.678,2.274,8.279,30,OK
+University System (large),12,65,Fixed-length,10.32.0.0/16,NO (needs 10.32.0.0/15),14944,78694,63750,18.99,715,330,132,53.8,3.758,1.513,2.128,6.298,30,OK

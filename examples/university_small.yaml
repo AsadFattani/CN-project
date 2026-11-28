@@ -1,0 +1,44 @@
+# =====================================================================
+#  Sample organisation #1 (SMALL) - the one we build in the lab
+#  4 sites, 15 subnets  (the size the project handout asks for)
+# =====================================================================
+organization: Sample University (small)
+
+ipv4_block: 10.10.0.0/16          # private block we are allowed to carve up
+ipv6_prefix: 2001:db8:acad::/48   # 2001:db8::/32 is the IPv6 "documentation" range
+ipv6_site_prefix: 56              # each site gets a /56 (256 x /64)
+wan_prefix: 30                    # router-to-router links (/30 = 2 usable)
+default_growth: 20                # +20 % head-room for every subnet unless overridden
+
+# Optional: networks already in use that the planner must NOT touch
+reserved:
+  - 10.10.255.0/24                # e.g. kept for future management network
+
+sites:
+  - name: Main Campus
+    subnets:
+      - { name: Student-WiFi, hosts: 250, vlan: 10 }
+      - { name: CS-Labs,      hosts: 120, vlan: 20, growth: 30 }
+      - { name: Faculty,      hosts: 50,  vlan: 30 }
+      - { name: Servers,      hosts: 12,  vlan: 40, growth: 50 }
+
+  - name: Engineering Block
+    subnets:
+      - { name: EE-Labs,      hosts: 90,  vlan: 10 }
+      - { name: Workshop,     hosts: 25,  vlan: 20 }
+      - { name: Faculty,      hosts: 40,  vlan: 30 }
+      - { name: Student-WiFi, hosts: 100, vlan: 40 }
+
+  - name: Business School
+    subnets:
+      - { name: Classrooms,   hosts: 60,  vlan: 10 }
+      - { name: Faculty,      hosts: 30,  vlan: 20 }
+      - { name: Admin,        hosts: 20,  vlan: 30 }
+      - { name: Student-WiFi, hosts: 80,  vlan: 40 }
+
+  - name: Hostels
+    growth: 10                    # site-wide growth override
+    subnets:
+      - { name: Boys-Hostel,  hosts: 180, vlan: 10 }
+      - { name: Girls-Hostel, hosts: 120, vlan: 20 }
+      - { name: Wardens,      hosts: 10,  vlan: 30 }

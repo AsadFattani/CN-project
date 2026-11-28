@@ -1,0 +1,428 @@
+{
+  "organization": "Sample University (small)",
+  "strategy": "hierarchical",
+  "ipv4_block": "10.10.0.0/16",
+  "ipv6_prefix": "2001:db8:acad::/48",
+  "sites": [
+    {
+      "name": "Main Campus",
+      "router": "R1",
+      "block": "10.10.0.0/22",
+      "block6": "2001:db8:acad:100::/56",
+      "subnets": [
+        {
+          "name": "Student-WiFi",
+          "vlan": 10,
+          "hosts": 250,
+          "ipv4": "10.10.0.0/23",
+          "gateway": "10.10.0.1",
+          "ipv6": "2001:db8:acad:110::/64",
+          "gateway6": "2001:db8:acad:110::1"
+        },
+        {
+          "name": "CS-Labs",
+          "vlan": 20,
+          "hosts": 120,
+          "ipv4": "10.10.2.0/24",
+          "gateway": "10.10.2.1",
+          "ipv6": "2001:db8:acad:120::/64",
+          "gateway6": "2001:db8:acad:120::1"
+        },
+        {
+          "name": "Faculty",
+          "vlan": 30,
+          "hosts": 50,
+          "ipv4": "10.10.3.0/26",
+          "gateway": "10.10.3.1",
+          "ipv6": "2001:db8:acad:130::/64",
+          "gateway6": "2001:db8:acad:130::1"
+        },
+        {
+          "name": "Servers",
+          "vlan": 40,
+          "hosts": 12,
+          "ipv4": "10.10.3.64/27",
+          "gateway": "10.10.3.65",
+          "ipv6": "2001:db8:acad:140::/64",
+          "gateway6": "2001:db8:acad:140::1"
+        }
+      ]
+    },
+    {
+      "name": "Engineering Block",
+      "router": "R2",
+      "block": "10.10.8.0/23",
+      "block6": "2001:db8:acad:200::/56",
+      "subnets": [
+        {
+          "name": "EE-Labs",
+          "vlan": 10,
+          "hosts": 90,
+          "ipv4": "10.10.8.0/25",
+          "gateway": "10.10.8.1",
+          "ipv6": "2001:db8:acad:210::/64",
+          "gateway6": "2001:db8:acad:210::1"
+        },
+        {
+          "name": "Workshop",
+          "vlan": 20,
+          "hosts": 25,
+          "ipv4": "10.10.9.0/26",
+          "gateway": "10.10.9.1",
+          "ipv6": "2001:db8:acad:220::/64",
+          "gateway6": "2001:db8:acad:220::1"
+        },
+        {
+          "name": "Faculty",
+          "vlan": 30,
+          "hosts": 40,
+          "ipv4": "10.10.9.64/26",
+          "gateway": "10.10.9.65",
+          "ipv6": "2001:db8:acad:230::/64",
+          "gateway6": "2001:db8:acad:230::1"
+        },
+        {
+          "name": "Student-WiFi",
+          "vlan": 40,
+          "hosts": 100,
+          "ipv4": "10.10.8.128/25",
+          "gateway": "10.10.8.129",
+          "ipv6": "2001:db8:acad:240::/64",
+          "gateway6": "2001:db8:acad:240::1"
+        }
+      ]
+    },
+    {
+      "name": "Business School",
+      "router": "R3",
+      "block": "10.10.10.0/23",
+      "block6": "2001:db8:acad:300::/56",
+      "subnets": [
+        {
+          "name": "Classrooms",
+          "vlan": 10,
+          "hosts": 60,
+          "ipv4": "10.10.10.0/25",
+          "gateway": "10.10.10.1",
+          "ipv6": "2001:db8:acad:310::/64",
+          "gateway6": "2001:db8:acad:310::1"
+        },
+        {
+          "name": "Faculty",
+          "vlan": 20,
+          "hosts": 30,
+          "ipv4": "10.10.11.0/26",
+          "gateway": "10.10.11.1",
+          "ipv6": "2001:db8:acad:320::/64",
+          "gateway6": "2001:db8:acad:320::1"
+        },
+        {
+          "name": "Admin",
+          "vlan": 30,
+          "hosts": 20,
+          "ipv4": "10.10.11.64/27",
+          "gateway": "10.10.11.65",
+          "ipv6": "2001:db8:acad:330::/64",
+          "gateway6": "2001:db8:acad:330::1"
+        },
+        {
+          "name": "Student-WiFi",
+          "vlan": 40,
+          "hosts": 80,
+          "ipv4": "10.10.10.128/25",
+          "gateway": "10.10.10.129",
+          "ipv6": "2001:db8:acad:340::/64",
+          "gateway6": "2001:db8:acad:340::1"
+        }
+      ]
+    },
+    {
+      "name": "Hostels",
+      "router": "R4",
+      "block": "10.10.4.0/22",
+      "block6": "2001:db8:acad:400::/56",
+      "subnets": [
+        {
+          "name": "Boys-Hostel",
+          "vlan": 10,
+          "hosts": 180,
+          "ipv4": "10.10.4.0/24",
+          "gateway": "10.10.4.1",
+          "ipv6": "2001:db8:acad:410::/64",
+          "gateway6": "2001:db8:acad:410::1"
+        },
+        {
+          "name": "Girls-Hostel",
+          "vlan": 20,
+          "hosts": 120,
+          "ipv4": "10.10.5.0/24",
+          "gateway": "10.10.5.1",
+          "ipv6": "2001:db8:acad:420::/64",
+          "gateway6": "2001:db8:acad:420::1"
+        },
+        {
+          "name": "Wardens",
+          "vlan": 30,
+          "hosts": 10,
+          "ipv4": "10.10.6.0/28",
+          "gateway": "10.10.6.1",
+          "ipv6": "2001:db8:acad:430::/64",
+          "gateway6": "2001:db8:acad:430::1"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "name": "WAN-R1-R2",
+      "ipv4": "10.10.12.0/30",
+      "ipv6": "2001:db8:acad:1::/64",
+      "a": "R1 10.10.12.1",
+      "b": "R2 10.10.12.2"
+    },
+    {
+      "name": "WAN-R2-R3",
+      "ipv4": "10.10.12.4/30",
+      "ipv6": "2001:db8:acad:2::/64",
+      "a": "R2 10.10.12.5",
+      "b": "R3 10.10.12.6"
+    },
+    {
+      "name": "WAN-R3-R4",
+      "ipv4": "10.10.12.8/30",
+      "ipv6": "2001:db8:acad:3::/64",
+      "a": "R3 10.10.12.9",
+      "b": "R4 10.10.12.10"
+    },
+    {
+      "name": "WAN-R4-R1",
+      "ipv4": "10.10.12.12/30",
+      "ipv6": "2001:db8:acad:4::/64",
+      "a": "R4 10.10.12.13",
+      "b": "R1 10.10.12.14"
+    }
+  ],
+  "utilization": {
+    "subnets": 15,
+    "wan_links": 4,
+    "usable_needed": 1432,
+    "usable_needed_today": 1210,
+    "usable_allocated": 2106,
+    "addresses_allocated": 2144,
+    "wasted": 674,
+    "utilization_pct": 68.0,
+    "utilization_today_pct": 57.45,
+    "block_size": 65536,
+    "block_span_used": 3088,
+    "block_used_pct": 3.27,
+    "site_block_slack": 944
+  },
+  "routes_v4": {
+    "family": "IPv4",
+    "per_router": [
+      {
+        "router": "R1",
+        "before": 11,
+        "after": 3
+      },
+      {
+        "router": "R2",
+        "before": 11,
+        "after": 3
+      },
+      {
+        "router": "R3",
+        "before": 11,
+        "after": 3
+      },
+      {
+        "router": "R4",
+        "before": 12,
+        "after": 3
+      }
+    ],
+    "total_before": 45,
+    "total_after": 12,
+    "reduction_pct": 73.3,
+    "wan_routes_per_router": 4
+  },
+  "routes_v6": {
+    "family": "IPv6",
+    "per_router": [
+      {
+        "router": "R1",
+        "before": 11,
+        "after": 3
+      },
+      {
+        "router": "R2",
+        "before": 11,
+        "after": 3
+      },
+      {
+        "router": "R3",
+        "before": 11,
+        "after": 3
+      },
+      {
+        "router": "R4",
+        "before": 12,
+        "after": 3
+      }
+    ],
+    "total_before": 45,
+    "total_after": 12,
+    "reduction_pct": 73.3,
+    "wan_routes_per_router": 4
+  },
+  "summaries": [
+    {
+      "site": "Main Campus",
+      "router": "R1",
+      "family": "IPv4",
+      "subnets": 4,
+      "exact_summaries": [
+        "10.10.0.0/23",
+        "10.10.2.0/24",
+        "10.10.3.0/26",
+        "10.10.3.64/27"
+      ],
+      "supernet": "10.10.0.0/22",
+      "supernet_safe": true,
+      "clashes_with": [],
+      "advertised_prefixes": 1,
+      "recommended": [
+        "10.10.0.0/22"
+      ]
+    },
+    {
+      "site": "Engineering Block",
+      "router": "R2",
+      "family": "IPv4",
+      "subnets": 4,
+      "exact_summaries": [
+        "10.10.8.0/24",
+        "10.10.9.0/25"
+      ],
+      "supernet": "10.10.8.0/23",
+      "supernet_safe": true,
+      "clashes_with": [],
+      "advertised_prefixes": 1,
+      "recommended": [
+        "10.10.8.0/23"
+      ]
+    },
+    {
+      "site": "Business School",
+      "router": "R3",
+      "family": "IPv4",
+      "subnets": 4,
+      "exact_summaries": [
+        "10.10.10.0/24",
+        "10.10.11.0/26",
+        "10.10.11.64/27"
+      ],
+      "supernet": "10.10.10.0/23",
+      "supernet_safe": true,
+      "clashes_with": [],
+      "advertised_prefixes": 1,
+      "recommended": [
+        "10.10.10.0/23"
+      ]
+    },
+    {
+      "site": "Hostels",
+      "router": "R4",
+      "family": "IPv4",
+      "subnets": 3,
+      "exact_summaries": [
+        "10.10.4.0/23",
+        "10.10.6.0/28"
+      ],
+      "supernet": "10.10.4.0/22",
+      "supernet_safe": true,
+      "clashes_with": [],
+      "advertised_prefixes": 1,
+      "recommended": [
+        "10.10.4.0/22"
+      ]
+    },
+    {
+      "site": "Main Campus",
+      "router": "R1",
+      "family": "IPv6",
+      "subnets": 4,
+      "exact_summaries": [
+        "2001:db8:acad:110::/64",
+        "2001:db8:acad:120::/64",
+        "2001:db8:acad:130::/64",
+        "2001:db8:acad:140::/64"
+      ],
+      "supernet": "2001:db8:acad:100::/56",
+      "supernet_safe": true,
+      "clashes_with": [],
+      "advertised_prefixes": 1,
+      "recommended": [
+        "2001:db8:acad:100::/56"
+      ]
+    },
+    {
+      "site": "Engineering Block",
+      "router": "R2",
+      "family": "IPv6",
+      "subnets": 4,
+      "exact_summaries": [
+        "2001:db8:acad:210::/64",
+        "2001:db8:acad:220::/64",
+        "2001:db8:acad:230::/64",
+        "2001:db8:acad:240::/64"
+      ],
+      "supernet": "2001:db8:acad:200::/56",
+      "supernet_safe": true,
+      "clashes_with": [],
+      "advertised_prefixes": 1,
+      "recommended": [
+        "2001:db8:acad:200::/56"
+      ]
+    },
+    {
+      "site": "Business School",
+      "router": "R3",
+      "family": "IPv6",
+      "subnets": 4,
+      "exact_summaries": [
+        "2001:db8:acad:310::/64",
+        "2001:db8:acad:320::/64",
+        "2001:db8:acad:330::/64",
+        "2001:db8:acad:340::/64"
+      ],
+      "supernet": "2001:db8:acad:300::/56",
+      "supernet_safe": true,
+      "clashes_with": [],
+      "advertised_prefixes": 1,
+      "recommended": [
+        "2001:db8:acad:300::/56"
+      ]
+    },
+    {
+      "site": "Hostels",
+      "router": "R4",
+      "family": "IPv6",
+      "subnets": 3,
+      "exact_summaries": [
+        "2001:db8:acad:410::/64",
+        "2001:db8:acad:420::/64",
+        "2001:db8:acad:430::/64"
+      ],
+      "supernet": "2001:db8:acad:400::/56",
+      "supernet_safe": true,
+      "clashes_with": [],
+      "advertised_prefixes": 1,
+      "recommended": [
+        "2001:db8:acad:400::/56"
+      ]
+    }
+  ],
+  "allocation_ms": 3.146,
+  "errors": []
+}

@@ -1,0 +1,100 @@
+# =====================================================================
+#  Sample organisation #3 (LARGE) - multi-city university system
+#  generated once with a fixed random seed (3001), then kept as-is
+# =====================================================================
+organization: University System (large)
+ipv4_block: 10.32.0.0/16
+ipv6_prefix: 2001:db8:cafe::/48
+ipv6_site_prefix: 56
+wan_prefix: 30
+default_growth: 20
+sites:
+- name: Islamabad Campus
+  subnets:
+  - {name: CCTV, hosts: 53}
+  - {name: Faculty, hosts: 125}
+  - {name: Classrooms, hosts: 161}
+  - {name: Labs, hosts: 225}
+  - {name: Hostel, hosts: 296}
+  - {name: Library, hosts: 97}
+- name: Lahore Campus
+  subnets:
+  - {name: Admin, hosts: 71}
+  - {name: Labs, hosts: 306}
+  - {name: Library, hosts: 119}
+  - {name: Servers, hosts: 19}
+  - {name: Student-WiFi, hosts: 566}
+  - {name: Hostel, hosts: 310}
+- name: Karachi Campus
+  subnets:
+  - {name: Hostel, hosts: 478}
+  - {name: Student-WiFi, hosts: 667}
+  - {name: Faculty, hosts: 82}
+  - {name: Admin, hosts: 62}
+  - {name: Labs, hosts: 296}
+  - {name: Classrooms, hosts: 194}
+  - {name: Library, hosts: 32}
+- name: Peshawar Campus
+  subnets:
+  - {name: Library, hosts: 118}
+  - {name: Hostel, hosts: 165}
+  - {name: Servers, hosts: 33}
+  - {name: Faculty, hosts: 197}
+- name: Faisalabad Campus
+  subnets:
+  - {name: Faculty, hosts: 194}
+  - {name: Library, hosts: 113}
+  - {name: Labs, hosts: 363}
+  - {name: Servers, hosts: 18}
+  - {name: Classrooms, hosts: 124}
+  - {name: Student-WiFi, hosts: 498}
+- name: Multan Campus
+  subnets:
+  - {name: Faculty, hosts: 102}
+  - {name: Servers, hosts: 21}
+  - {name: CCTV, hosts: 14}
+  - {name: Library, hosts: 64}
+- name: Quetta Campus
+  subnets:
+  - {name: Admin, hosts: 75}
+  - {name: Hostel, hosts: 343}
+  - {name: CCTV, hosts: 18}
+  - {name: Labs, hosts: 363}
+  - {name: Faculty, hosts: 135}
+  - {name: Classrooms, hosts: 119}
+- name: Hyderabad Campus
+  subnets:
+  - {name: Hostel, hosts: 205}
+  - {name: Servers, hosts: 25}
+  - {name: Faculty, hosts: 164}
+  - {name: Classrooms, hosts: 183}
+  - {name: Labs, hosts: 270}
+- name: Sialkot Campus
+  subnets:
+  - {name: Faculty, hosts: 186}
+  - {name: Hostel, hosts: 377}
+  - {name: Admin, hosts: 40}
+  - {name: CCTV, hosts: 57}
+  - {name: Labs, hosts: 109}
+  - {name: Classrooms, hosts: 152}
+  - {name: Servers, hosts: 30}
+  - {name: Student-WiFi, hosts: 476}
+- name: Gujranwala Campus
+  subnets:
+  - {name: Servers, hosts: 27}
+  - {name: Faculty, hosts: 167}
+  - {name: CCTV, hosts: 59}
+  - {name: Classrooms, hosts: 47}
+- name: Abbottabad Campus
+  subnets:
+  - {name: Faculty, hosts: 169}
+  - {name: Labs, hosts: 95}
+  - {name: Student-WiFi, hosts: 540}
+  - {name: Hostel, hosts: 405}
+  - {name: CCTV, hosts: 22}
+- name: Sukkur Campus
+  subnets:
+  - {name: Student-WiFi, hosts: 842}
+  - {name: Hostel, hosts: 185}
+  - {name: Labs, hosts: 187}
+  - {name: Faculty, hosts: 104}

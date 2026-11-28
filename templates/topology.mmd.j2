@@ -1,0 +1,16 @@
+%% {{ org.name }} - generated topology (paste into https://mermaid.live or open in VS Code)
+flowchart LR
+{% for s in sites %}
+  subgraph SITE{{ s.site.index }}["{{ s.site.name }} | {{ s.site.block or (s.summaries4 | join(', ')) }} | {{ s.site.block6 }} | area {{ s.area }}"]
+    {{ s.router }}(("{{ s.router }}<br/>RID {{ s.router_id }}"))
+    {{ s.switch }}["{{ s.switch }} 2960"]
+    {{ s.router }} ---|"Gi0/0 trunk"| {{ s.switch }}
+{% for l in s.lans %}
+    N{{ s.site.index }}_{{ l.vlan }}["VLAN {{ l.vlan }} {{ l.name }}<br/>{{ l.net }} gw {{ l.gw }}<br/>{{ l.net6 }}"]
+    {{ s.switch }} --- N{{ s.site.index }}_{{ l.vlan }}
+{% endfor %}
+  end
+{% endfor %}
+{% for l in links %}
+  {{ l.a.router }} ===|"{{ l.network }} area 0<br/>{{ l.a_ios_if | replace('GigabitEthernet','Gi') }} {{ l.a_ip }} - {{ l.b_ios_if | replace('GigabitEthernet','Gi') }} {{ l.b_ip }}"| {{ l.b.router }}
+{% endfor %}

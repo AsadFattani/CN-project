@@ -1,0 +1,170 @@
+{
+  "lab": "sample-university-small",
+  "hosts": [
+    {
+      "node": "h1-v10",
+      "site": "R1",
+      "subnet": "Student-WiFi",
+      "ipv4": "10.10.0.2",
+      "ipv6": "2001:db8:acad:110::2",
+      "gw4": "10.10.0.1",
+      "gw6": "2001:db8:acad:110::1"
+    },
+    {
+      "node": "h1-v20",
+      "site": "R1",
+      "subnet": "CS-Labs",
+      "ipv4": "10.10.2.2",
+      "ipv6": "2001:db8:acad:120::2",
+      "gw4": "10.10.2.1",
+      "gw6": "2001:db8:acad:120::1"
+    },
+    {
+      "node": "h1-v30",
+      "site": "R1",
+      "subnet": "Faculty",
+      "ipv4": "10.10.3.2",
+      "ipv6": "2001:db8:acad:130::2",
+      "gw4": "10.10.3.1",
+      "gw6": "2001:db8:acad:130::1"
+    },
+    {
+      "node": "h1-v40",
+      "site": "R1",
+      "subnet": "Servers",
+      "ipv4": "10.10.3.66",
+      "ipv6": "2001:db8:acad:140::2",
+      "gw4": "10.10.3.65",
+      "gw6": "2001:db8:acad:140::1"
+    },
+    {
+      "node": "h2-v10",
+      "site": "R2",
+      "subnet": "EE-Labs",
+      "ipv4": "10.10.8.2",
+      "ipv6": "2001:db8:acad:210::2",
+      "gw4": "10.10.8.1",
+      "gw6": "2001:db8:acad:210::1"
+    },
+    {
+      "node": "h2-v20",
+      "site": "R2",
+      "subnet": "Workshop",
+      "ipv4": "10.10.9.2",
+      "ipv6": "2001:db8:acad:220::2",
+      "gw4": "10.10.9.1",
+      "gw6": "2001:db8:acad:220::1"
+    },
+    {
+      "node": "h2-v30",
+      "site": "R2",
+      "subnet": "Faculty",
+      "ipv4": "10.10.9.66",
+      "ipv6": "2001:db8:acad:230::2",
+      "gw4": "10.10.9.65",
+      "gw6": "2001:db8:acad:230::1"
+    },
+    {
+      "node": "h2-v40",
+      "site": "R2",
+      "subnet": "Student-WiFi",
+      "ipv4": "10.10.8.130",
+      "ipv6": "2001:db8:acad:240::2",
+      "gw4": "10.10.8.129",
+      "gw6": "2001:db8:acad:240::1"
+    },
+    {
+      "node": "h3-v10",
+      "site": "R3",
+      "subnet": "Classrooms",
+      "ipv4": "10.10.10.2",
+      "ipv6": "2001:db8:acad:310::2",
+      "gw4": "10.10.10.1",
+      "gw6": "2001:db8:acad:310::1"
+    },
+    {
+      "node": "h3-v20",
+      "site": "R3",
+      "subnet": "Faculty",
+      "ipv4": "10.10.11.2",
+      "ipv6": "2001:db8:acad:320::2",
+      "gw4": "10.10.11.1",
+      "gw6": "2001:db8:acad:320::1"
+    },
+    {
+      "node": "h3-v30",
+      "site": "R3",
+      "subnet": "Admin",
+      "ipv4": "10.10.11.66",
+      "ipv6": "2001:db8:acad:330::2",
+      "gw4": "10.10.11.65",
+      "gw6": "2001:db8:acad:330::1"
+    },
+    {
+      "node": "h3-v40",
+      "site": "R3",
+      "subnet": "Student-WiFi",
+      "ipv4": "10.10.10.130",
+      "ipv6": "2001:db8:acad:340::2",
+      "gw4": "10.10.10.129",
+      "gw6": "2001:db8:acad:340::1"
+    },
+    {
+      "node": "h4-v10",
+      "site": "R4",
+      "subnet": "Boys-Hostel",
+      "ipv4": "10.10.4.2",
+      "ipv6": "2001:db8:acad:410::2",
+      "gw4": "10.10.4.1",
+      "gw6": "2001:db8:acad:410::1"
+    },
+    {
+      "node": "h4-v20",
+      "site": "R4",
+      "subnet": "Girls-Hostel",
+      "ipv4": "10.10.5.2",
+      "ipv6": "2001:db8:acad:420::2",
+      "gw4": "10.10.5.1",
+      "gw6": "2001:db8:acad:420::1"
+    },
+    {
+      "node": "h4-v30",
+      "site": "R4",
+      "subnet": "Wardens",
+      "ipv4": "10.10.6.2",
+      "ipv6": "2001:db8:acad:430::2",
+      "gw4": "10.10.6.1",
+      "gw6": "2001:db8:acad:430::1"
+    }
+  ],
+  "routers": [
+    {
+      "node": "r1",
+      "wan_ifs": [
+        "eth5",
+        "eth6"
+      ]
+    },
+    {
+      "node": "r2",
+      "wan_ifs": [
+        "eth6",
+        "eth5"
+      ]
+    },
+    {
+      "node": "r3",
+      "wan_ifs": [
+        "eth6",
+        "eth5"
+      ]
+    },
+    {
+      "node": "r4",
+      "wan_ifs": [
+        "eth5",
+        "eth4"
+      ]
+    }
+  ]
+}
