@@ -1,7 +1,7 @@
 # IPv4/IPv6 Address Planner — VLSM Allocation with Simulator-Verified Configurations
 
 **CS3001 Computer Networks — Fall 2026 — Project 16**
-Muhammad Affan Rasheed (24K-0579) · Omer Shahid (24K-0855) · Asad Imran (24K-0721)
+Muhammad Affan Rasheed (24K-0579), Omer Shahid (24K-0855), Asad Imran (24K-0721)
 
 A Python tool that takes a university's requirements (sites, departments, host counts, growth %),
 an IPv4 block and an IPv6 /48, and produces:
