@@ -168,6 +168,7 @@ def write_all(result: dict, out_dir: str | Path, routing: str = "ospf",
             rdir.mkdir(exist_ok=True)
             (rdir / "frr.conf").write_text(
                 env.get_template("frr.conf.j2").render(s=sc, **ctx), encoding="utf-8")
+            (rdir / "vtysh.conf").write_text("service integrated-vtysh-config\n", encoding="utf-8")
             (rdir / "daemons").write_text(
                 env.get_template("frr_daemons.j2").render(**ctx), encoding="utf-8")
         # machine-readable list of test hosts for scripts/labtool.py

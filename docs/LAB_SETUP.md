@@ -111,7 +111,7 @@ r1# show ipv6 route
 r1# exit
 ```
 
-OSPF needs ~10 s after deploy to converge (we set hello 1 s / dead 4 s on WAN links).
+Give it about **2 minutes** after deploy: FRR's watchdog usually restarts the routing daemons once during startup (you'll see "startup did not complete within timeout" in `docker logs` — that is normal), then OSPF converges within seconds.
 
 Ping from a host:
 
@@ -144,7 +144,7 @@ Double-click a `.pcapng` there (install Wireshark for Windows from wireshark.org
 | Image download fails / very slow | retry; university Wi-Fi sometimes blocks registries — try a phone hotspot |
 | `ip -6 addr add` fails on hosts | IPv6 disabled in Docker: run `sudo sysctl -w net.ipv6.conf.all.disable_ipv6=0` and redeploy |
 | OSPF neighbours stuck in `Init`/`ExStart` | check both ends are in the same subnet: `show interface brief` in `vtysh` |
-| Pings fail right after deploy | wait 10–20 s for OSPF, then run again |
+| Pings fail / no OSPF neighbours right after deploy | wait 2 min (FRR startup + OSPF), then run again |
 | `vtysh` says daemon not running | `docker logs clab-…-r1`; usually a typo in `frr.conf` if you edited it |
 | Laptop very slow | `.wslconfig` memory, close Chrome; 19 containers need roughly 1–2 GB |
 | containerlab won't run in your WSL at all | plan B: Ubuntu 24.04 in VirtualBox, same steps from section 2 |

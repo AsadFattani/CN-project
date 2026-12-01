@@ -212,23 +212,36 @@ def cmd_netem(a):
 def cmd_sweep(a):
     lab = load_lab(a.lab_dir)
     conditions = [("loss", v) for v in a.loss] if a.loss else [("delay", v) for v in a.delay]
-    rows = []
-    for kind, value in conditions:
-        set_netem(lab, loss=value if kind == "loss" else 0, delay=value if kind == "delay" else 0)
-        time.sleep(1)
-        for run in range(1, a.runs + 1):
-            res = ping_matrix(lab, a.count, a.interval, (4, 6))
-            if DRY:
-                continue
-            for fam, s in summarize(res).items():
-                rows.append({"condition": f"{kind}={value}{'%' if kind == 'loss' else 'ms'}",
-                             "run": run, "family": fam, **s})
-                print(rows[-1])
-    set_netem(lab, clear=True)
-    if DRY:
-        return
+    total = len(conditions) * a.runs
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    write_csv(rows, Path(a.out) / f"experiment_runs_{stamp}.csv")
+    runs_csv = Path(a.out) / f"experiment_runs_{stamp}.csv"
+    rows = []
+    done = 0
+    t0 = time.time()
+    try:
+        for kind, value in conditions:
+            set_netem(lab, loss=value if kind == "loss" else 0, delay=value if kind == "delay" else 0)
+            time.sleep(1)
+            for run in range(1, a.runs + 1):
+                res = ping_matrix(lab, a.count, a.interval, (4, 6))
+                done += 1
+                if DRY:
+                    continue
+                for fam, s in summarize(res).items():
+                    rows.append({"condition": f"{kind}={value}{'%' if kind == 'loss' else 'ms'}",
+                                 "run": run, "family": fam, **s})
+                    print(rows[-1])
+                write_csv(rows, runs_csv)          # saved after EVERY run
+                left = (time.time() - t0) / done * (total - done)
+                print(f"  -- run {done}/{total} done, about {left / 60:.1f} min left --")
+    except KeyboardInterrupt:
+        print("\nInterrupted - keeping the runs finished so far.")
+    finally:
+        set_netem(lab, clear=True)                 # never leave loss switched on
+        if not DRY:
+            print("netem cleared on all WAN ports")
+    if DRY or not rows:
+        return
 
     # mean +- standard deviation per condition (the table the handout asks for)
     agg = []
@@ -253,7 +266,7 @@ def cmd_sweep(a):
     for g in agg:
         print(f"  {g['condition']:<10} {g['family']}: pass {g['pass_rate_mean']}±{g['pass_rate_std']} %  "
               f"RTT {g['rtt_ms_mean']}±{g['rtt_ms_std']} ms  loss {g['loss_pct_mean']}±{g['loss_pct_std']} %")
-    print(f"CSV in {a.out}/experiment_summary_{stamp}.csv")
+    print(f"CSV in {a.out}/experiment_summary_{stamp}.csv  (per-run data: {runs_csv})")
 
 
 def cmd_capture(a):

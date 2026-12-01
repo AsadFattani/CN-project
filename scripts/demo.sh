@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ---------------------------------------------------------------------------
 # Live-demo driver. Shows each command, waits for Enter, then runs it.
-# Nobody has to type during the demo.
+# Nobody has to type during the demo. All output is shown in full.
 #
 #   cd ~/cn-project && source .venv/bin/activate
 #   bash scripts/demo.sh check     # 30 min before: is everything ready?
@@ -44,11 +44,11 @@ check)
 # ---------------------------------------------------------------------------
 affan)
   bold "PART 1 - the requirements file (input)"
-  step "sed -n '1,40p' examples/university_small.yaml"
+  step "cat examples/university_small.yaml"
   bold "Generate the plan: VLSM largest-first, IPv6, validation, metrics"
   step "$PY plan.py show examples/university_small.yaml"
   bold "Same block, fixed-length subnetting (the baseline)"
-  step "$PY plan.py show examples/university_small.yaml --strategy fixed | tail -5"
+  step "$PY plan.py show examples/university_small.yaml --strategy fixed"
   bold "Bigger university: fixed-length does not even fit"
   step "$PY plan.py show examples/university_medium.yaml --strategy fixed"
   bold "Experiment 1 table (3 organisations x 3 strategies, 30 timing runs)"
@@ -57,23 +57,22 @@ affan)
   step "cat examples/audit_bad_plan.csv"
   step "$PY plan.py audit examples/audit_bad_plan.csv"
   bold "Correctness tests"
-  step "$PY -m unittest discover -s tests 2>&1 | tail -3"
+  step "$PY -m unittest discover -s tests -v"
   ;;
 # ---------------------------------------------------------------------------
 omer)
   sudo -v
   bold "PART 2 - generated router config (FRR), see area range = summarisation"
-  step "sed -n '1,30p' $LAB/r1/frr.conf"
-  step "grep -n -B2 -A3 'router ospf' $LAB/r1/frr.conf"
+  step "cat $LAB/r1/frr.conf"
   bold "Same plan as Cisco IOS for Packet Tracer"
-  step "grep -n -E 'interface|encapsulation|ip address|range' output/small/packet-tracer/R1.txt | head -25"
+  step "cat output/small/packet-tracer/R1.txt"
   bold "OSPF is up: 2 neighbours on the ring"
   step "sudo docker exec $C-r1 vtysh -c 'show ip ospf neighbor'"
   bold "Routing table: ONE summary route per remote campus (O IA)"
   step "sudo docker exec $C-r1 vtysh -c 'show ip route ospf'"
   step "sudo docker exec $C-r1 vtysh -c 'show ipv6 route ospf6'"
   bold "Summary LSAs in the database"
-  step "sudo docker exec $C-r1 vtysh -c 'show ip ospf database summary' | grep -E 'Link State ID|Advertising|Network Mask'"
+  step "sudo docker exec $C-r1 vtysh -c 'show ip ospf database summary'"
   bold "Route count measured: with summarisation"
   step "sudo $PY scripts/labtool.py routes $LAB"
   echo; echo ">> now switch to Wireshark: captures/ospfv2.pcapng (Type-3 Summary LSA)"
@@ -93,7 +92,7 @@ asad)
   bold "Impairment on the router links with tc netem: 5 % loss + 20 ms delay"
   step "sudo $PY scripts/labtool.py netem $LAB --loss 5 --delay 20"
   step "sudo ip netns exec $C-r1 tc qdisc show dev eth5"
-  step "sudo docker exec $C-h1-v10 ping -c 10 -i 0.2 10.10.10.130 | tail -2"
+  step "sudo docker exec $C-h1-v10 ping -c 10 -i 0.2 10.10.10.130"
   step "sudo $PY scripts/labtool.py netem $LAB --clear"
   bold "Experiment 2 results: 3 conditions x 3 runs, mean +- std"
   step "table \$(ls -t results/experiment_summary_*.csv | head -1)"

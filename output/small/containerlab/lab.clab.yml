@@ -18,6 +18,7 @@ topology:
       binds:
         - r1/daemons:/etc/frr/daemons
         - r1/frr.conf:/etc/frr/frr.conf
+        - r1/vtysh.conf:/etc/frr/vtysh.conf
       sysctls:
         net.ipv4.ip_forward: 1
         net.ipv6.conf.all.forwarding: 1
@@ -28,6 +29,7 @@ topology:
       binds:
         - r2/daemons:/etc/frr/daemons
         - r2/frr.conf:/etc/frr/frr.conf
+        - r2/vtysh.conf:/etc/frr/vtysh.conf
       sysctls:
         net.ipv4.ip_forward: 1
         net.ipv6.conf.all.forwarding: 1
@@ -38,6 +40,7 @@ topology:
       binds:
         - r3/daemons:/etc/frr/daemons
         - r3/frr.conf:/etc/frr/frr.conf
+        - r3/vtysh.conf:/etc/frr/vtysh.conf
       sysctls:
         net.ipv4.ip_forward: 1
         net.ipv6.conf.all.forwarding: 1
@@ -48,6 +51,7 @@ topology:
       binds:
         - r4/daemons:/etc/frr/daemons
         - r4/frr.conf:/etc/frr/frr.conf
+        - r4/vtysh.conf:/etc/frr/vtysh.conf
       sysctls:
         net.ipv4.ip_forward: 1
         net.ipv6.conf.all.forwarding: 1

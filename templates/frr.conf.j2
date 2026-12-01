@@ -7,7 +7,6 @@ hostname {{ s.hostname }}
 log stdout informational
 ip forwarding
 ipv6 forwarding
-service integrated-vtysh-config
 !
 {% for l in s.lans %}
 interface {{ l.linux_if }}
@@ -16,6 +15,7 @@ interface {{ l.linux_if }}
  ipv6 address {{ l.gw6 }}/64
 {% if routing == "ospf" %}
  ip ospf area {{ s.area | dotted_area }}
+ ip ospf passive
  ipv6 ospf6 area {{ s.area | dotted_area }}
  ipv6 ospf6 passive
 {% endif %}
@@ -43,9 +43,6 @@ exit
 {% if routing == "ospf" %}
 router ospf
  ospf router-id {{ s.router_id }}
-{% for l in s.lans %}
- passive-interface {{ l.linux_if }}
-{% endfor %}
 {% for p in s.summaries4 %}
  area {{ s.area | dotted_area }} range {{ p }}
 {% endfor %}

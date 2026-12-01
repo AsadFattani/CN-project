@@ -62,7 +62,7 @@ if you want an extra graph. With `--delay D`, every WAN hop adds about 2·D ms t
 # A) with summarisation (default)
 python plan.py generate examples/university_small.yaml -o output/small
 (cd output/small/containerlab && sudo containerlab deploy -t lab.clab.yml --reconfigure)
-sleep 20
+sleep 120   # FRR needs 1–2 min to fully start
 sudo python3 scripts/labtool.py routes output/small/containerlab
 sudo docker exec clab-sample-university-small-r1 vtysh -c "show ip route ospf"      # screenshot
 
@@ -70,7 +70,7 @@ sudo docker exec clab-sample-university-small-r1 vtysh -c "show ip route ospf"  
 python plan.py generate examples/university_small.yaml -o output/small-nosum --no-summary
 (cd output/small/containerlab && sudo containerlab destroy -t lab.clab.yml --cleanup)
 (cd output/small-nosum/containerlab && sudo containerlab deploy -t lab.clab.yml)
-sleep 20
+sleep 120   # FRR needs 1–2 min to fully start
 sudo python3 scripts/labtool.py routes output/small-nosum/containerlab
 sudo docker exec clab-sample-university-small-r1 vtysh -c "show ip route ospf"      # screenshot
 ```

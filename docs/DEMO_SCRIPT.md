@@ -3,6 +3,8 @@
 Every command is pre-loaded in `scripts/demo.sh`: it shows a command and runs it when you press Enter.
 **Nobody types during the demo.** Each person drives the keyboard for their own part.
 
+All output is shown in full (files are printed with `cat`). Scroll the terminal up if a file is longer than the screen.
+
 ```bash
 cd ~/cn-project && source .venv/bin/activate
 bash scripts/demo.sh affan     # Part 1
@@ -52,8 +54,9 @@ explorer.exe results/utilization.png  # opens the chart in the Photos app
 ## 30 minutes before
 
 1. Start Ubuntu. Deploy the lab **now** (first deploy is slow):
-   `cd ~/cn-project/output/small/containerlab && sudo containerlab deploy -t lab.clab.yml`, then `cd ~/cn-project`.
-2. `bash scripts/demo.sh check`: 19 containers, 2 Full neighbours, 0 % loss, no leftover netem.
+   `cd ~/cn-project/output/small/containerlab && sudo containerlab deploy -t lab.clab.yml --reconfigure`, then `cd ~/cn-project`.
+   Always use `--reconfigure`: after a laptop restart or `wsl --shutdown` the containers come back **without their cables**, and this rebuilds them.
+2. Wait **2 minutes** (FRR's startup), then `bash scripts/demo.sh check`: 19 containers, 2 Full neighbours, 0 % loss, no leftover netem.
 3. Make sure these exist (run them earlier if not, see EXPERIMENTS.md):
    `results/comparison.md`, `results/experiment_summary_*.csv`, `captures/ospfv2.pcapng`.
 4. Open in advance, each in its own window, from `~/cn-project`:
@@ -175,6 +178,7 @@ for and what you checked or changed yourselves.
 
 | Problem | Do this |
 |---|---|
-| Pings fail after a fresh deploy | wait 20 s (OSPF), run again |
+| Pings fail / no neighbours after a fresh deploy | FRR takes 1–2 min to finish starting (its watchdog restarts the daemons once). Wait 2 min, run `bash scripts/demo.sh check` again |
+| `show ip ospf neighbor` is empty | lab lost its cables (WSL/laptop restarted): `sudo containerlab deploy -t output/small/containerlab/lab.clab.yml --reconfigure`, wait 2 min |
 | WSL/Docker frozen | `wsl --shutdown` in PowerShell, reopen, redeploy (about 1 min); meanwhile Affan keeps going, Part 1 needs no lab |
 | Nothing works | switch to the backup screenshots/recording and keep talking through them |

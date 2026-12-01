@@ -19,6 +19,7 @@ topology:
       binds:
         - {{ s.hostname }}/daemons:/etc/frr/daemons
         - {{ s.hostname }}/frr.conf:/etc/frr/frr.conf
+        - {{ s.hostname }}/vtysh.conf:/etc/frr/vtysh.conf
       sysctls:
         net.ipv4.ip_forward: 1
         net.ipv6.conf.all.forwarding: 1
