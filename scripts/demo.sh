@@ -17,6 +17,11 @@ C=clab-sample-university-small        # container name prefix
 PY=${PYTHON:-python3}
 
 bold() { printf '\n\033[1;36m%s\033[0m\n' "$*"; }
+# open a file in its Windows app (Wireshark, Photos...). Path converted with wslpath.
+open_win() {
+  if [ -f "$1" ]; then explorer.exe "$(wslpath -w "$1")"; echo "opened $1 in Windows"
+  else echo "MISSING: $1  (create it first, see docs/EXPERIMENTS.md)"; fi
+}
 table() { if command -v column >/dev/null; then column -s, -t < "$1"; else cat "$1"; fi; }
 step() {
   printf '\n\033[1;33m$ %s\033[0m' "$*"
@@ -53,6 +58,9 @@ affan)
   step "$PY plan.py show examples/university_medium.yaml --strategy fixed"
   bold "Experiment 1 table (3 organisations x 3 strategies, 30 timing runs)"
   step "cat results/comparison.md"
+  bold "Same results as charts (opens in Windows)"
+  step "open_win results/utilization.png"
+  step "open_win results/routes.png"
   bold "Overlap detection on a hand-made (broken) plan"
   step "cat examples/audit_bad_plan.csv"
   step "$PY plan.py audit examples/audit_bad_plan.csv"
@@ -75,7 +83,9 @@ omer)
   step "sudo docker exec $C-r1 vtysh -c 'show ip ospf database summary'"
   bold "Route count measured: with summarisation"
   step "sudo $PY scripts/labtool.py routes $LAB"
-  echo; echo ">> now switch to Wireshark: captures/ospfv2.pcapng (Type-3 Summary LSA)"
+  bold "The summary on the wire: open the OSPF capture in Wireshark"
+  echo "   In Wireshark: filter  ospf.msg == 4  -> LS Update -> Summary-LSA 10.10.8.0 /23"
+  step "open_win captures/ospfv2.pcapng"
   ;;
 # ---------------------------------------------------------------------------
 asad)

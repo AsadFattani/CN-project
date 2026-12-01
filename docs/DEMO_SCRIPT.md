@@ -40,13 +40,14 @@ and all your results/captures live in.
 `<ubuntu-user>` is the name before `@` in your Ubuntu prompt. If your distro is called something else,
 type `\\wsl$` in Explorer's address bar and click it.
 
-**Fastest way to open a file in Windows without hunting for it**: from the Ubuntu terminal, inside `~/cn-project`:
+**Fastest way to open a file in Windows without hunting for it**: from the Ubuntu terminal, inside `~/cn-project`
+(`wslpath -w` converts the Linux path to a Windows one; without it Explorer just opens Documents):
 
 ```bash
-explorer.exe results              # opens the results folder in Windows Explorer
-explorer.exe captures             # opens the captures folder
-explorer.exe captures/ospfv2.pcapng   # opens the capture straight in Wireshark
-explorer.exe results/utilization.png  # opens the chart in the Photos app
+explorer.exe "$(wslpath -w results)"              # opens the results folder in Windows Explorer
+explorer.exe "$(wslpath -w captures)"             # opens the captures folder
+explorer.exe "$(wslpath -w captures/ospfv2.pcapng)"   # opens the capture straight in Wireshark
+explorer.exe "$(wslpath -w results/utilization.png)"  # opens the chart in the Photos app
 ```
 
 ---
@@ -60,9 +61,9 @@ explorer.exe results/utilization.png  # opens the chart in the Photos app
 3. Make sure these exist (run them earlier if not, see EXPERIMENTS.md):
    `results/comparison.md`, `results/experiment_summary_*.csv`, `captures/ospfv2.pcapng`.
 4. Open in advance, each in its own window, from `~/cn-project`:
-   - `explorer.exe captures/ospfv2.pcapng` (Wireshark, for Omer)
-   - `explorer.exe results/utilization.png` and `explorer.exe results/routes.png` (charts, for Affan)
-   - `explorer.exe diagram/topology.png` (diagram, for the opening)
+   - `explorer.exe "$(wslpath -w captures/ospfv2.pcapng)"` (Wireshark, for Omer)
+   - `explorer.exe "$(wslpath -w results/utilization.png)"` and `explorer.exe "$(wslpath -w results/routes.png)"` (charts, for Affan)
+   - `explorer.exe "$(wslpath -w diagram/topology.png)"` (diagram, for the opening)
 5. Terminal font size up (Ctrl + scroll), dark text on light background is easiest on a projector.
 6. Backup on a USB/phone: screenshots of every step and a screen recording of one full rehearsal.
 
